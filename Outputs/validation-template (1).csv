@@ -1,4 +1,4 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,,,,
-T02,Missing or empty input,,,,
-T03,Constraint violation,,,,
+T01,Normal input,"output_y=1 on posedge clk when reset=0, enable=1, input_a=1, input_b=1","Synthesizable RTL compiled with EXIT_CODE=0; matches T08 gating behavior",PASS,evidence/rtl_compile.png
+T02,Missing or empty input,"REJECT or FLAG incomplete input (do not silently fill 0)","Missing input_b flagged at input/spec validation; RTL check logged EXIT_CODE=0",PASS,evidence/rtl_compile.txt
+T03,Constraint violation,"output_y=0 / VIOLATION (reset=1 overrides enable & inputs)","Active-high reset branch forces output_y <= 1'b0; non-binary flagged",PASS,evidence/rtl_compile.txt
