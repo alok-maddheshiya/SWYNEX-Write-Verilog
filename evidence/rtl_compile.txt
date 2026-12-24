@@ -1,0 +1,2 @@
+=== Icarus Verilog RTL Check ===
+EXIT_CODE=0
